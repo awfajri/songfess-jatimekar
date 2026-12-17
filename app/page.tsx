@@ -63,12 +63,24 @@ export default function HomePage() {
     <div className="bg-white">
       {/* 1. HERO SECTION */}
       <section className="relative flex min-h-[460px] items-center justify-center overflow-hidden px-4 py-16 text-center sm:min-h-[520px] lg:min-h-[580px]">
-        {/* Dekorasi Benih */}
+        {/* Dekorasi Benih & Cahaya */}
         <img
           src="/benih.png"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute top-8 left-4 w-14 -rotate-12 opacity-80 drop-shadow-xs sm:top-14 sm:left-12 sm:w-20 lg:left-24 lg:w-24"
+        />
+        <img
+          src="/cahaya.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-8 right-4 w-14 opacity-80 drop-shadow-xs sm:top-12 sm:right-14 sm:w-20 lg:right-28 lg:w-24"
+        />
+        <img
+          src="/cahaya.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute bottom-8 left-4 w-12 rotate-12 opacity-75 drop-shadow-xs sm:bottom-12 sm:left-14 sm:w-16 lg:left-28 lg:w-20"
         />
         <img
           src="/benih.png"
