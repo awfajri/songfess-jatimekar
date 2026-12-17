@@ -103,9 +103,9 @@ export default function SubmitPage() {
   if (submittedId) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <div className="rounded-3xl border border-blue-100 bg-blue-50/50 p-8">
-          <CheckCircle2 className="mx-auto h-14 w-14 text-blue-600" />
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+        <div className="rounded-3xl border border-[#A0E0EF] bg-[#A0E0EF]/20 p-8">
+          <CheckCircle2 className="mx-auto h-14 w-14 text-[#005A9C]" />
+          <h1 className="mt-4 text-2xl font-bold text-[#1B365D]">
             Pesanmu Berhasil Terkirim!
           </h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -115,7 +115,7 @@ export default function SubmitPage() {
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={`/message/${submittedId}`}
-              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="rounded-xl bg-[#005A9C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1B365D]"
             >
               Lihat Pesanmu
             </Link>
@@ -168,7 +168,7 @@ export default function SubmitPage() {
           </label>
 
           {selectedTrack ? (
-            <div className="flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/70 p-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#A0E0EF] bg-[#A0E0EF]/25 p-3">
               <div className="flex min-w-0 items-center gap-3">
                 <img
                   src={selectedTrack.album_image_url}
@@ -191,7 +191,7 @@ export default function SubmitPage() {
                   setQuery("");
                   setResults([]);
                 }}
-                className="ml-2 rounded-lg p-1.5 text-slate-500 transition hover:bg-blue-100 hover:text-blue-700"
+                className="ml-2 rounded-lg p-1.5 text-slate-500 transition hover:bg-[#A0E0EF] hover:text-[#005A9C]"
                 title="Ganti Lagu"
               >
                 <X className="h-4 w-4" />
@@ -212,11 +212,11 @@ export default function SubmitPage() {
                       setIsSearching(false);
                     }
                   }}
-                  placeholder="Ketik judul lagu atau penyanyi... (cth: Tulus - Monokrom)"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-10 pl-10 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  placeholder="Ketik judul lagu atau penyanyi... "
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pr-10 pl-10 text-sm text-[#1B365D] focus:border-[#005A9C] focus:bg-white focus:outline-none"
                 />
                 {isSearching && (
-                  <Loader2 className="absolute top-3.5 right-3.5 h-4 w-4 animate-spin text-blue-600" />
+                  <Loader2 className="absolute top-3.5 right-3.5 h-4 w-4 animate-spin text-[#005A9C]" />
                 )}
               </div>
 
@@ -230,7 +230,7 @@ export default function SubmitPage() {
                         setSelectedTrack(track);
                         setResults([]);
                       }}
-                      className="flex w-full items-center gap-3 border-b border-slate-100 p-3 text-left transition last:border-none hover:bg-blue-50"
+                      className="flex w-full items-center gap-3 border-b border-slate-100 p-3 text-left transition last:border-none hover:bg-[#A0E0EF]/30"
                     >
                       <img
                         src={track.album_image_url}
@@ -262,14 +262,14 @@ export default function SubmitPage() {
             type="text"
             value={sender}
             onChange={(e) => setSender(e.target.value)}
-            placeholder="Namamu, inisial, atau kosongkan untuk Anonim"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+            placeholder="Masukkan namamu atau biarkan kosong untuk anonim"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#1B365D] focus:border-[#005A9C] focus:bg-white focus:outline-none"
           />
         </div>
 
         {/* 3. RECEIVER */}
         <div>
-          <label className="mb-2 block text-sm font-semibold text-slate-800">
+          <label className="mb-2 block text-sm font-semibold text-[#1B365D]">
             Untuk (Penerima) <span className="text-red-500">*</span>
           </label>
           <input
@@ -277,15 +277,15 @@ export default function SubmitPage() {
             required
             value={receiver}
             onChange={(e) => setReceiver(e.target.value)}
-            placeholder="Ketik nama tujuan pesan (cth: Kak Budi / Anak KKN Jatimekar)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+            placeholder="Ketik nama penerima pesanmu"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-[#1B365D] focus:border-[#005A9C] focus:bg-white focus:outline-none"
           />
         </div>
 
         {/* 4. MESSAGES */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <label className="text-sm font-semibold text-slate-800">
+            <label className="text-sm font-semibold text-[#1B365D]">
               Pesanmu <span className="text-red-500">*</span>
             </label>
             <span className="text-xs text-slate-400">{message.length}/500</span>
@@ -296,8 +296,8 @@ export default function SubmitPage() {
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tuliskan cerita, ucapan terima kasih, atau pesan rahasiamu di sini..."
-            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+            placeholder="Tulis pesan spesialmu di sini..."
+            className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-[#1B365D] focus:border-[#005A9C] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -305,7 +305,7 @@ export default function SubmitPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#005A9C] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1B365D] disabled:opacity-60"
         >
           {isSubmitting ? (
             <>

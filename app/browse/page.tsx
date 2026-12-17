@@ -62,14 +62,14 @@ export default function BrowsePage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari berdasarkan nama penerima..."
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#1B365D] focus:border-[#005A9C] focus:bg-white focus:outline-none"
         />
       </div>
 
       {/* Grid Pesan */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#005A9C]" />
         </div>
       ) : messages.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
@@ -84,10 +84,10 @@ export default function BrowsePage() {
             <Link
               key={item.id}
               href={`/message/${item.id}`}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-[#A0E0EF]/60 bg-white p-5 shadow-xs transition hover:border-[#60C1E5] hover:shadow-md"
             >
               <div>
-                <div className="flex items-center gap-3 rounded-xl bg-blue-50/70 p-2.5 mb-4">
+                <div className="flex items-center gap-3 rounded-xl bg-[#A0E0EF]/35 p-2.5 mb-4">
                   <img
                     src={item.album_image_url}
                     alt={item.track_name}
@@ -103,7 +103,7 @@ export default function BrowsePage() {
                   </div>
                 </div>
 
-                <p className="text-xs font-semibold text-blue-600">
+                <p className="text-xs font-semibold text-[#005A9C]">
                   To: {item.receiver}
                 </p>
                 <p className="mt-2 line-clamp-3 text-sm text-slate-700 leading-relaxed">

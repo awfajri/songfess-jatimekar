@@ -1,21 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Send, Search, Disc3, ArrowRight, Clock } from "lucide-react";
+import { Send, Search, Disc3, ArrowRight } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import RecentSongfessSlider, {
+  type SongfessItem,
+} from "@/components/RecentSongfessSlider";
 
-interface SongfessItem {
-  id: string;
-  sender: string;
-  receiver: string;
-  message: string;
-  track_name: string;
-  artist_name: string;
-  album_image_url: string;
-  created_at: string;
-}
-
-async function RecentSongfessSlider() {
+async function RecentSongfessSection() {
   await connection();
 
   const sevenDaysAgo = new Date();
@@ -24,7 +16,7 @@ async function RecentSongfessSlider() {
   const { data: recentMessages } = await supabase
     .from("songfesses")
     .select(
-      "id, sender, receiver, message, track_name, artist_name, album_image_url, created_at"
+      "id, sender, receiver, message, track_name, artist_name, album_image_url, created_at",
     )
     .eq("is_visible", true)
     .gte("created_at", sevenDaysAgo.toISOString())
@@ -42,7 +34,7 @@ async function RecentSongfessSlider() {
         </p>
         <Link
           href="/submit"
-          className="mt-4 inline-block rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+          className="mt-4 inline-block rounded-xl bg-[#005A9C] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1B365D]"
         >
           Kirim Sekarang
         </Link>
@@ -50,56 +42,7 @@ async function RecentSongfessSlider() {
     );
   }
 
-  return (
-    <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
-      {items.map((item) => (
-        <Link
-          key={item.id}
-          href={`/message/${item.id}`}
-          className="min-w-[290px] max-w-[310px] snap-start flex-shrink-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-blue-300 hover:shadow-md"
-        >
-          <div>
-            {/* Info Lagu */}
-            <div className="mb-4 flex items-center gap-3 rounded-xl bg-blue-50/70 p-2.5">
-              <img
-                src={item.album_image_url}
-                alt={item.track_name}
-                className="h-11 w-11 flex-shrink-0 rounded-lg object-cover"
-              />
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-slate-900">
-                  {item.track_name}
-                </p>
-                <p className="truncate text-xs text-slate-500">
-                  {item.artist_name}
-                </p>
-              </div>
-            </div>
-
-            {/* Penerima & Potongan Pesan */}
-            <p className="text-xs font-semibold text-blue-600">
-              To: {item.receiver}
-            </p>
-            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-700">
-              &ldquo;{item.message}&rdquo;
-            </p>
-          </div>
-
-          {/* Footer Kartu */}
-          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-400">
-            <span className="max-w-[140px] truncate">From: {item.sender}</span>
-            <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3" />
-              {new Date(item.created_at).toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "short",
-              })}
-            </span>
-          </div>
-        </Link>
-      ))}
-    </div>
-  );
+  return <RecentSongfessSlider items={items} />;
 }
 
 function RecentSongfessSkeleton() {
@@ -119,43 +62,42 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       {/* 1. HERO SECTION */}
-      <section className="mx-auto max-w-4xl px-4 pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
-        <span className="mb-6 inline-block rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-xs font-semibold tracking-wide text-blue-600">
-          KKN Desa Jatimekar • Jatiluhur, Purwakarta
-        </span>
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
-          Titipkan Cerita,{" "}
-          <span className="text-blue-600">Lewat Alunan Nada.</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Punya pesan yang belum sempat terucap untuk anak KKN Desa Jatimekar?
-          Pilih satu lagu yang paling pas, tuliskan pesanmu, dan biarkan mereka
-          menemukannya di sini.
-        </p>
+      <section className="mx-auto flex min-h-[460px] max-w-4xl items-center justify-center px-4 py-16 text-center sm:min-h-[520px] lg:min-h-[580px]">
+        <div>
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#1B365D] sm:text-5xl md:text-6xl">
+            Titipkan Cerita,{" "}
+            <span className="text-[#005A9C]">Lewat Alunan Nada.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Punya pesan yang belum sempat terucap untuk anak KKN Desa Jatimekar?
+            Pilih satu lagu yang paling pas, tuliskan pesanmu, dan biarkan mereka
+            menemukannya di sini.
+          </p>
 
-        {/* 2 CTA BUTTONS */}
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            href="/submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:w-auto"
-          >
-            Tell Your Story
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/browse"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-7 py-3.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-50 sm:w-auto"
-          >
-            Browse Your Message
-          </Link>
+          {/* 2 CTA BUTTONS */}
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              href="/submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#005A9C] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1B365D] sm:w-auto"
+            >
+              Tell Your Story
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/browse"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#A0E0EF]/60 px-7 py-3.5 text-sm font-semibold text-[#1B365D] transition hover:bg-[#A0E0EF] sm:w-auto"
+            >
+              Browse Your Message
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 2. SECTION CARD FITUR */}
-      <section className="border-y border-slate-100 bg-slate-50/80 py-16">
+      <section className="border-y border-[#A0E0EF]/50 bg-[#A0E0EF]/15 py-16">
         <div className="mx-auto max-w-5xl px-4">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#1B365D] sm:text-3xl">
               Bagaimana Cara Kerjanya?
             </h2>
             <p className="mt-2 text-sm text-slate-500">
@@ -167,12 +109,12 @@ export default function HomePage() {
             {/* Card 1: Clickable -> /submit */}
             <Link
               href="/submit"
-              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-blue-300 hover:shadow-md"
+              className="group rounded-2xl border border-[#A0E0EF]/60 bg-white p-6 shadow-xs transition hover:border-[#60C1E5] hover:shadow-md"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0E0EF]/50 text-[#005A9C] transition group-hover:bg-[#005A9C] group-hover:text-white">
                 <Send className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 transition group-hover:text-blue-600">
+              <h3 className="text-lg font-bold text-[#1B365D] transition group-hover:text-[#005A9C]">
                 Kirim Pesanmu
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -185,12 +127,12 @@ export default function HomePage() {
             {/* Card 2: Clickable -> /browse */}
             <Link
               href="/browse"
-              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-blue-300 hover:shadow-md"
+              className="group rounded-2xl border border-[#A0E0EF]/60 bg-white p-6 shadow-xs transition hover:border-[#60C1E5] hover:shadow-md"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0E0EF]/50 text-[#005A9C] transition group-hover:bg-[#005A9C] group-hover:text-white">
                 <Search className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 transition group-hover:text-blue-600">
+              <h3 className="text-lg font-bold text-[#1B365D] transition group-hover:text-[#005A9C]">
                 Cari Pesanmu
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -201,11 +143,11 @@ export default function HomePage() {
             </Link>
 
             {/* Card 3: Non-Clickable */}
-            <div className="cursor-default rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <div className="cursor-default rounded-2xl border border-[#A0E0EF]/60 bg-white p-6 shadow-xs">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#A0E0EF]/50 text-[#005A9C]">
                 <Disc3 className="h-5 w-5" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-[#1B365D]">
                 Dengarkan Ceritanya
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -222,7 +164,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-5xl px-4 py-16">
         <div className="mb-8 flex items-end justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-bold text-[#1B365D] sm:text-3xl">
               Pesan Terbaru Minggu Ini
             </h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -231,14 +173,14 @@ export default function HomePage() {
           </div>
           <Link
             href="/browse"
-            className="hidden items-center gap-1 text-sm font-semibold text-blue-600 hover:underline sm:inline-flex"
+            className="hidden items-center gap-1 text-sm font-semibold text-[#005A9C] hover:underline sm:inline-flex"
           >
             Lihat Semua <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         <Suspense fallback={<RecentSongfessSkeleton />}>
-          <RecentSongfessSlider />
+          <RecentSongfessSection />
         </Suspense>
       </section>
     </div>
