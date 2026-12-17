@@ -62,8 +62,22 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       {/* 1. HERO SECTION */}
-      <section className="mx-auto flex min-h-[460px] max-w-4xl items-center justify-center px-4 py-16 text-center sm:min-h-[520px] lg:min-h-[580px]">
-        <div>
+      <section className="relative flex min-h-[460px] items-center justify-center overflow-hidden px-4 py-16 text-center sm:min-h-[520px] lg:min-h-[580px]">
+        {/* Dekorasi Benih */}
+        <img
+          src="/benih.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-8 left-4 w-14 -rotate-12 opacity-80 drop-shadow-xs sm:top-14 sm:left-12 sm:w-20 lg:left-24 lg:w-24"
+        />
+        <img
+          src="/benih.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute right-4 bottom-8 w-14 rotate-12 scale-x-[-1] opacity-80 drop-shadow-xs sm:right-12 sm:bottom-14 sm:w-20 lg:right-24 lg:w-24"
+        />
+
+        <div className="relative z-10 mx-auto max-w-4xl">
           <h1 className="text-4xl font-extrabold tracking-tight text-[#1B365D] sm:text-5xl md:text-6xl">
             Titipkan Cerita,{" "}
             <span className="text-[#005A9C]">Lewat Alunan Nada.</span>
